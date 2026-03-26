@@ -1,24 +1,20 @@
-# Base image (OS)
+# Use official Python image
+FROM python:3.12-slim
 
-FROM python:3.14-slim
-
-# Working directory
-
+# Set working directory inside container
 WORKDIR /app
 
-# Copy src code to container
+# Copy requirements file first (for caching)
+COPY requirements.txt .
 
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy all project files
 COPY . .
 
-# Run the build commands
-
-RUN pip install -r requirements.txt
-
-# expose port 80
-
+# Expose port 80
 EXPOSE 80
 
-# serve the app / run the app (keep it running)
-
-CMD ["python","run.py"]
-
+# Run the application
+CMD ["python", "run.py"]
